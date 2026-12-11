@@ -14,9 +14,19 @@ export const metadata = {
   title: 'TanXUSA — Execution at 10X Speed',
   description: 'We turn strategy into reality. AI agents + expert delivery team that builds, automates, and scales operations for growing businesses.',
   metadataBase: new URL(process.env.NEXTAUTH_URL || 'http://localhost:3000'),
+  manifest: '/manifest.webmanifest',
   icons: {
-    icon: '/logo.jpg',
-    shortcut: '/logo.jpg',
+    icon: [
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/icon-192.png',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'TanXUSA',
+    statusBarStyle: 'default',
   },
   openGraph: {
     title: 'TanXUSA — Execution at 10X Speed',
