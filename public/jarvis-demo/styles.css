@@ -628,8 +628,8 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 
 /* Signature Jarvis guide button: the gold "Ai" atom. */
 .guide-atom {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: none;
   border-radius: 50%;

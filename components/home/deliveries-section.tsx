@@ -135,7 +135,7 @@ function JarvisDownload() {
     <div className="mt-4 border-t border-gray-100 pt-4">
       <a
         href={JARVIS_DOWNLOAD_PATH}
-        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition-colors"
+        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ecd49a] to-[#d6b36a] text-gray-900 text-sm font-semibold hover:brightness-95 transition-all"
       >
         <Download className="h-4 w-4" />
         Download Jarvis

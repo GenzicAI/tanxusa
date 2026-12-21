@@ -3,12 +3,11 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Download, Zap } from 'lucide-react';
-import { JARVIS_DOWNLOAD_NOTE, JARVIS_DOWNLOAD_PATH } from '@/lib/jarvis-release';
+import { ArrowRight, Zap } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-28 pb-10 md:pt-20 md:pb-0">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
       {/* Background image with parallax */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -75,16 +74,8 @@ export function HeroSection() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href={JARVIS_DOWNLOAD_PATH}
-            aria-describedby="jarvis-download-note"
-            className="px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-base hover:from-emerald-600 hover:to-emerald-700 transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-2"
-          >
-            <Download className="w-4 h-4" />
-            Download Jarvis
-          </a>
-          <a
             href="#deliveries"
-            className="group px-8 py-4 rounded-xl bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-semibold text-base hover:border-emerald-400 hover:bg-white/20 transition-all flex items-center gap-2"
+            className="group px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold text-base hover:from-emerald-600 hover:to-emerald-700 transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-2"
           >
             See Our Work
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -98,21 +89,11 @@ export function HeroSection() {
           </Link>
         </motion.div>
 
-        <motion.p
-          id="jarvis-download-note"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-5 text-sm text-gray-200"
-        >
-          {JARVIS_DOWNLOAD_NOTE}
-        </motion.p>
-
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="mt-12 flex items-center justify-center gap-8 text-sm text-gray-300"
+          className="mt-16 flex items-center justify-center gap-8 text-sm text-gray-300"
         >
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

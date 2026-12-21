@@ -7,10 +7,10 @@
  * follow this file.
  */
 export const JARVIS_RELEASE = {
-  version: '1.1.0',
-  url: 'https://6fktqbtlzabzeyq5.public.blob.vercel-storage.com/jarvis/1.1.0/Jarvis-Desktop-Assistant-Setup.exe',
+  version: '1.1.1',
+  url: 'https://6fktqbtlzabzeyq5.public.blob.vercel-storage.com/jarvis/1.1.1/Jarvis-Desktop-Assistant-Setup.exe',
   sizeMb: 42,
-  sha256: '7b480b0646e90335c25feb678a43a720aabec497d2daa2bfc82fad6ee6b3a2de',
+  sha256: 'f4b85e93f6b02313ed6937ff7eee492aa48cb126966365577ff176ab9f3741f4',
 } as const;
 
 /** Stable public address. It never changes; where it leads does. */
