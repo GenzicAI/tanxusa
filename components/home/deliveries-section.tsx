@@ -4,12 +4,15 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import Image from 'next/image';
-import { PlayCircle, ExternalLink } from 'lucide-react';
+import { Download, PlayCircle, ExternalLink } from 'lucide-react';
 import { galleryCategories, galleryProjects, screenshotUrl, type GalleryCategory, type GalleryProject } from './gallery-data';
 import { GalleryModal } from './gallery-modal';
+import { JARVIS_DOWNLOAD_NOTE, JARVIS_DOWNLOAD_PATH, JARVIS_RELEASE } from '@/lib/jarvis-release';
 
 export function DeliveriesSection() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  // A fixed distance, not a share of the section: on a phone this section is
+  // about ten screens tall, so 10% of it never fits and the cards stayed hidden.
+  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '0px 0px -80px 0px' });
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All');
   const [activeProject, setActiveProject] = useState<GalleryProject | null>(null);
 
@@ -61,10 +64,11 @@ export function DeliveriesSection() {
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project.slug}
+              id={project.slug}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-emerald-200 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5"
+              className="group scroll-mt-28 flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-emerald-200 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5"
             >
               <div className="relative aspect-video overflow-hidden bg-gray-900">
                 <Image
@@ -114,6 +118,7 @@ export function DeliveriesSection() {
                     </a>
                   )}
                 </div>
+                {project.slug === 'jarvis-desktop-assistant' && <JarvisDownload />}
               </div>
             </motion.div>
           ))}
@@ -122,5 +127,32 @@ export function DeliveriesSection() {
 
       <GalleryModal project={activeProject} onClose={() => setActiveProject(null)} />
     </section>
+  );
+}
+
+function JarvisDownload() {
+  return (
+    <div className="mt-4 border-t border-gray-100 pt-4">
+      <a
+        href={JARVIS_DOWNLOAD_PATH}
+        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition-colors"
+      >
+        <Download className="h-4 w-4" />
+        Download Jarvis
+      </a>
+      <p className="mt-2 text-xs text-gray-600 text-center">{JARVIS_DOWNLOAD_NOTE}</p>
+      <details className="mt-3 text-xs text-gray-600">
+        <summary className="cursor-pointer font-medium text-gray-700">Before you install</summary>
+        <ul className="mt-2 space-y-1.5 list-disc pl-4">
+          <li>
+            Version {JARVIS_RELEASE.version}, {JARVIS_RELEASE.sizeMb} MB, for 64-bit Windows 10 or 11.
+          </li>
+          <li>Filing, search and answers from your files work without internet.</li>
+          <li>Your own AI key and the natural voice are optional. Both use the internet when turned on.</li>
+          <li>Windows may say the publisher is unknown, because this version is not signed yet.</li>
+          <li className="break-all">SHA-256: {JARVIS_RELEASE.sha256}</li>
+        </ul>
+      </details>
+    </div>
   );
 }

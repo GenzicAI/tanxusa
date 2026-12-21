@@ -139,8 +139,8 @@
       text: "This mutes my voice if you'd rather read than listen.",
     },
     {
-      target: "#guideBtn", panel: "activity",
-      text: "And this replays this tour whenever you want it again.",
+      target: "#guideBtn", panel: "activity", shape: "circle",
+      text: "And this gold Ai button replays this tour whenever you want it again.",
     },
     {
       target: null, panel: "activity",

@@ -626,6 +626,34 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 
 /* ------------------------------------------------- onboarding walkthrough */
 
+/* Signature Jarvis guide button: the gold "Ai" atom. */
+.guide-atom {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  flex: none;
+}
+.guide-atom:hover { filter: brightness(1.12); }
+.guide-atom:focus-visible { outline: 2px solid #ecd49a; outline-offset: 2px; }
+.guide-atom svg { display: block; width: 100%; height: 100%; }
+.jg-spin, .jg-spin-back, .jg-glow { transform-box: view-box; transform-origin: center; }
+.jg-spin { animation: jg-turn 14s linear infinite; }
+.jg-spin-back { animation: jg-turn 9s linear infinite reverse; }
+.jg-glow { animation: jg-pulse 2.6s ease-in-out infinite; }
+body.guide-active .jg-spin { animation-duration: 6s; }
+body.guide-active .jg-spin-back { animation-duration: 3.5s; }
+body.guide-active .jg-glow { animation-duration: 0.9s; }
+.jg-bead-still { display: none; }
+@keyframes jg-turn { to { transform: rotate(360deg); } }
+@keyframes jg-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
 .guide-layer {
   position: fixed;
   inset: 0;
@@ -720,6 +748,9 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .guide-ring { animation: none; opacity: 1; transition: none; }
+  .jg-spin, .jg-spin-back, .jg-glow { animation: none; }
+  .jg-bead { display: none; }
+  .jg-bead-still { display: inline; }
 }
 
 ::-webkit-scrollbar { width: 9px; }

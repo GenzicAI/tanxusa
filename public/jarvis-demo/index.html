@@ -149,8 +149,25 @@
               </button>
               <div class="quick-menu" id="quickMenu" role="menu" hidden></div>
             </div>
-            <button class="icon-btn" id="guideBtn" title="Show me how this works">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <button class="guide-atom" id="guideBtn" type="button" title="Show me how this works" aria-label="Help: Jarvis guide">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="49" fill="#0b0b0d"/>
+                <circle class="jg-glow" cx="50" cy="50" r="43" fill="rgba(214,179,106,0.14)"/>
+                <g class="jg-spin"><circle cx="50" cy="50" r="46.5" fill="none" stroke="#d6b36a" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="1.4 5.904"/></g>
+                <g class="jg-spin-back"><circle cx="50" cy="50" r="42" fill="none" stroke="#ecd49a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="52 79.95"/></g>
+                <g fill="none" stroke="#d6b36a" stroke-width="3">
+                  <ellipse cx="50" cy="50" rx="35" ry="14.5" transform="rotate(-30 50 50)"/>
+                  <ellipse cx="50" cy="50" rx="35" ry="14.5" transform="rotate(30 50 50)"/>
+                  <ellipse cx="50" cy="50" rx="35" ry="14.5" transform="rotate(90 50 50)"/>
+                </g>
+                <polygon points="50,35 62.99,42.5 62.99,57.5 50,65 37.01,57.5 37.01,42.5" fill="#d6b36a" stroke="#0b0b0d" stroke-width="2" stroke-linejoin="round"/>
+                <text x="50" y="50.8" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" fill="#0b0b0d" font-family="system-ui, sans-serif">Ai</text>
+                <g class="jg-bead">
+                  <circle r="8" fill="#ffe7a8" opacity="0.3"/><circle r="5" fill="#fff6da"/>
+                  <animateMotion dur="9s" repeatCount="indefinite" path="M80.42 39.78A35 14.5 -30 0 1 43.23 68.96A35 14.5 -30 0 1 19.58 60.22A35 14.5 -30 0 1 56.77 31.04A35 14.5 -30 0 1 80.42 39.78A35 14.5 -30 0 1 50.00 66.28A35 14.5 30 0 1 18.83 35.90A35 14.5 30 0 1 50.00 33.72A35 14.5 30 0 1 81.17 64.10A35 14.5 30 0 1 50.00 66.28A35 14.5 30 0 1 35.90 58.14A35 14.5 90 0 1 46.63 15.96A35 14.5 90 0 1 64.10 41.86A35 14.5 90 0 1 53.37 84.04A35 14.5 90 0 1 35.90 58.14A35 14.5 90 0 1 35.90 41.86A35 14.5 -30 0 1 77.79 30.06A35 14.5 -30 0 1 80.42 39.78"/>
+                </g>
+                <g class="jg-bead-still" transform="translate(80.42 39.78)"><circle r="8" fill="#ffe7a8" opacity="0.3"/><circle r="5" fill="#fff6da"/></g>
+              </svg>
             </button>
             <button class="pill-btn color-pill" id="colorBtn" type="button" title="Switch orb color">
               <span class="color-dot" id="colorDot"></span>
