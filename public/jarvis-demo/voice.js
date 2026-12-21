@@ -26,6 +26,7 @@
   let speaking = false;
   let onStateChange = null;
   let fallbackResolve = null;
+  let quiet = false;       // the window is closed to the tray: say nothing
 
   function setSpeaking(next) {
     if (speaking === next) return;
@@ -106,48 +107,69 @@
   }
 
   /**
-   * Speak `text`. Resolves true once it has finished being spoken, false if it
+   * One chunk of neural audio, retried once before giving up.
+   *
+   * Most tts_chunk failures here are a transient network hiccup, not a real
+   * unavailability — Gemini/edge-tts both occasionally drop one request. A
+   * single failed line used to fall straight to the offline SAPI voice for
+   * JUST that line while every other line in the same answer (or the same
+   * 19-step guided tour) used the natural voice — audibly "a different
+   * person taking over" for one sentence, then back. Retrying once here
+   * catches the transient case without adding a real fallback delay to the
+   * genuinely-unavailable case (which still only costs one extra round trip).
+   */
+  async function fetchChunk(text, lang) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let clip;
+      try {
+        clip = await api().tts_chunk(text, lang || "");
+      } catch (err) {
+        clip = null;
+      }
+      if (clip && clip.ok) return clip;
+    }
+    return null;
+  }
+
+  /**
+   * Speak `text`, in `lang` when the guide asks for one. Resolves true once it has finished being spoken, false if it
    * was cancelled or could not be spoken at all.
    */
-  async function speak(text) {
+  async function speak(text, lang) {
     stop();
+    if (quiet) return false;
     const mine = ++runId;
     const cancelled = () => runId !== mine;
 
     let plan;
     try {
-      plan = await api().tts_plan(text);
+      plan = await api().tts_plan(text, lang || "");
     } catch (err) {
       plan = null;
     }
     if (cancelled()) return false;
     if (!plan || !plan.chunks || !plan.chunks.length) return false;
 
-    if (!plan.natural) return speakOffline(text, mine);
+    if (!plan.natural) return speakOffline(text, mine, lang);
 
     const chunks = plan.chunks;
-    let pending = api().tts_chunk(chunks[0]);
+    let pending = fetchChunk(chunks[0], lang);
     setSpeaking(true);
     for (let i = 0; i < chunks.length; i++) {
-      let clip;
-      try {
-        clip = await pending;
-      } catch (err) {
-        clip = null;
-      }
+      const clip = await pending;
       if (cancelled()) return false;
-      if (!clip || !clip.ok) {
-        // The neural voice failed. If nothing has been spoken yet, say the
+      if (!clip) {
+        // Both attempts failed. If nothing has been spoken yet, say the
         // whole thing in the offline voice; if it failed PART WAY through,
         // stop instead — switching voices mid-answer sounds like a different
         // person taking over, and the text is already on screen.
-        if (i === 0) return speakOffline(text, mine);
+        if (i === 0) return speakOffline(text, mine, lang);
         setSpeaking(false);
         return false;
       }
       // Kick off the next chunk BEFORE playing this one, so generation
       // overlaps playback rather than following it.
-      pending = i + 1 < chunks.length ? api().tts_chunk(chunks[i + 1]) : null;
+      pending = i + 1 < chunks.length ? fetchChunk(chunks[i + 1], lang) : null;
       if (pending && pending.catch) pending.catch(() => {});
       await playClip(makeAudio(clip.audio, clip.mime));
       if (cancelled()) return false;
@@ -159,7 +181,7 @@
   }
 
   /** Offline Windows voice: Python speaks it and tells us when it's done. */
-  function speakOffline(text, mine) {
+  function speakOffline(text, mine, lang) {
     return new Promise((resolve) => {
       const token = "voice-" + mine + "-" + Date.now();
       const finish = (ok) => {
@@ -174,7 +196,7 @@
       window.addEventListener("jarvis:line-done", handler);
       fallbackResolve = () => finish(false);
       api()
-        .speak_line(text, token)
+        .speak_line(text, token, lang || "")
         .then((result) => {
           if (!result || !result.ok) finish(false);
           else setSpeaking(true);
@@ -189,5 +211,9 @@
     amplitude: amplitude,
     get speaking() { return speaking; },
     set onState(fn) { onStateChange = fn; },
+    set quiet(next) {
+      quiet = !!next;
+      if (quiet) stop();
+    },
   };
 })();

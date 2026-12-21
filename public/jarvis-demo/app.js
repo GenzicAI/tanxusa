@@ -749,7 +749,7 @@
     $("quickMenu").addEventListener("click", (e) => e.stopPropagation());
     document.addEventListener("click", () => closeQuickMenu());
 
-    $("guideBtn").addEventListener("click", () => startGuide());
+    $("guideBtn").addEventListener("click", () => window.JarvisGuide.openMenu(startGuide));
     $("colorBtn").addEventListener("click", () => {
       const next = window.getOrbColor && window.getOrbColor() === "pink" ? "green" : "pink";
       applyOrbColor(next);
@@ -760,7 +760,8 @@
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
       if (!$("quickMenu").hidden) closeQuickMenu();
-      if (window.JarvisGuide.running) window.JarvisGuide.skip();
+      if (window.JarvisGuide.menuOpen) window.JarvisGuide.closeMenu();
+      else if (window.JarvisGuide.running) window.JarvisGuide.skip();
     });
 
     $("muteBtn").addEventListener("click", async () => {
@@ -889,12 +890,13 @@
 
   // ---------------------------------------------------------------- boot
 
-  function startGuide() {
+  function startGuide(topic) {
     // The walkthrough narrates itself, so anything already being spoken has to
     // stop first or the two voices overlap.
     api().stop_speaking();
     const wasMuted = muted;
     window.JarvisGuide.start({
+      topic: topic,
       onDone: () => {
         // Muting is about ANSWERS, not the tour — restore whatever the user had.
         if (wasMuted) api().stop_speaking();
@@ -929,7 +931,7 @@
       // skipped, so a user who skips is never shown it again uninvited — the
       // help button in the header replays it on demand.
       if (s && s.config && !s.config.guide_seen) {
-        setTimeout(startGuide, 700);
+        setTimeout(() => startGuide(), 700);
       }
     }, (err) => {
       fatal("the backend did not answer (" + ((err && err.message) || err) + ")");

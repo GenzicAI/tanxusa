@@ -107,13 +107,25 @@
     window.speechSynthesis.onvoiceschanged = () => { pickedVoice = null; pickVoice(); };
   }
 
-  function speak_line(text, token) {
+  // The guide's other languages: this browser's voice for the language, or none.
+  // Never an English voice reading Korean.
+  function voiceFor(lang) {
+    if (!lang || /^en/i.test(lang)) return pickVoice();
+    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    const tidy = (v) => v.lang.replace("_", "-").toLowerCase();
+    const want = lang.toLowerCase();
+    return voices.find((v) => tidy(v) === want) ||
+      (want.startsWith("zh") ? null : voices.find((v) => tidy(v).split("-")[0] === want.split("-")[0])) || null;
+  }
+
+  function speak_line(text, token, lang) {
     return new Promise((resolve) => {
       const synth = window.speechSynthesis;
       if (!synth) { resolve({ ok: false }); return; }
+      const v = voiceFor(lang);
+      if (!v && lang && !/^en/i.test(lang)) { resolve({ ok: false }); return; }
       const utter = new SpeechSynthesisUtterance(text);
-      const v = pickVoice();
-      if (v) utter.voice = v;
+      if (v) { utter.voice = v; utter.lang = v.lang; }
       utter.rate = 1.0;
       utter.pitch = 1.0;
       const finish = (spoke) => {
@@ -220,6 +232,9 @@
     },
 
     tts_plan() { return Promise.resolve({ natural: false, chunks: [0] }); },
+    guide_voice(lang) {
+      return Promise.resolve({ how: voiceFor(lang) || /^en/i.test(lang) ? "ok" : "none" });
+    },
     tts_chunk() { return Promise.resolve({ ok: false }); },
     speak_line,
     stop_speaking,
