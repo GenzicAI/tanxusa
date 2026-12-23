@@ -278,7 +278,10 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
   padding-bottom: 9px;
   flex: none;
 }
-.chat-title { font-weight: 700; font-size: 15px; }
+/* The name and, right after it, the gold Ai guide button. A long name gives
+   way before the button does. */
+.chat-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.chat-title { font-weight: 700; font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-sub { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--ink3); margin-top: 2px; }
 
 .icon-btn {

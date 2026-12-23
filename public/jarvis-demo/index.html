@@ -19,6 +19,8 @@
       .demo-banner a { color: #38e08a; text-decoration: none; }
       .demo-banner a:hover { text-decoration: underline; }
       .app { margin-top: 34px; height: calc(100vh - 34px) !important; }
+      /* The banner wraps to two lines on a phone; keep the header clear of it. */
+      @media (max-width: 760px) { .app { margin-top: 52px; height: calc(100vh - 52px) !important; } }
     </style>
   </head>
   <body>
@@ -138,8 +140,8 @@
                in Settings, next to the key field where it can be acted on. It
                used to sit here as a subtitle, but on the main screen it read as
                a permanent complaint rather than information. -->
-          <div class="chat-title" id="chatTitle">Jarvis</div>
-          <div class="row">
+          <div class="chat-name">
+            <div class="chat-title" id="chatTitle">Jarvis</div>
             <button class="guide-atom" id="guideBtn" type="button" title="Show me how this works" aria-label="Help: Jarvis guide">
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 <circle cx="50" cy="50" r="49" fill="#0b0b0d"/>
@@ -160,6 +162,8 @@
                 <g class="jg-bead-still" transform="translate(80.42 39.78)"><circle r="8" fill="#ffe7a8" opacity="0.3"/><circle r="5" fill="#fff6da"/></g>
               </svg>
             </button>
+          </div>
+          <div class="row">
             <!-- Every starter ask lives in this menu rather than as tiles under
                  the orb, so the orb gets the full height of the column. -->
             <div class="quick-wrap">
