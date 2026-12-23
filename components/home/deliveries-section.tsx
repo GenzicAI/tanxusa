@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Download, PlayCircle, ExternalLink } from 'lucide-react';
 import { galleryCategories, galleryProjects, screenshotUrl, type GalleryCategory, type GalleryProject } from './gallery-data';
 import { GalleryModal } from './gallery-modal';
-import { JARVIS_DOWNLOAD_NOTE, JARVIS_DOWNLOAD_PATH, JARVIS_RELEASE } from '@/lib/jarvis-release';
+import { ARC_DOWNLOAD_NOTE, ARC_DOWNLOAD_PATH, ARC_RELEASE } from '@/lib/arc-release';
 
 export function DeliveriesSection() {
   // A fixed distance, not a share of the section: on a phone this section is
@@ -118,7 +118,7 @@ export function DeliveriesSection() {
                     </a>
                   )}
                 </div>
-                {project.slug === 'jarvis-desktop-assistant' && <JarvisDownload />}
+                {project.slug === 'arc' && <ArcDownload />}
               </div>
             </motion.div>
           ))}
@@ -130,27 +130,29 @@ export function DeliveriesSection() {
   );
 }
 
-function JarvisDownload() {
+function ArcDownload() {
   return (
     <div className="mt-4 border-t border-gray-100 pt-4">
+      {/* Copies up to 1.1.5 open the page at this name. */}
+      <span id="jarvis-desktop-assistant" />
       <a
-        href={JARVIS_DOWNLOAD_PATH}
+        href={ARC_DOWNLOAD_PATH}
         className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ecd49a] to-[#d6b36a] text-gray-900 text-sm font-semibold hover:brightness-95 transition-all"
       >
         <Download className="h-4 w-4" />
-        Download Jarvis
+        Download ARC
       </a>
-      <p className="mt-2 text-xs text-gray-600 text-center">{JARVIS_DOWNLOAD_NOTE}</p>
+      <p className="mt-2 text-xs text-gray-600 text-center">{ARC_DOWNLOAD_NOTE}</p>
       <details className="mt-3 text-xs text-gray-600">
         <summary className="cursor-pointer font-medium text-gray-700">Before you install</summary>
         <ul className="mt-2 space-y-1.5 list-disc pl-4">
           <li>
-            Version {JARVIS_RELEASE.version}, {JARVIS_RELEASE.sizeMb} MB, for 64-bit Windows 10 or 11.
+            Version {ARC_RELEASE.version}, {ARC_RELEASE.sizeMb} MB, for 64-bit Windows 10 or 11.
           </li>
           <li>Filing, search and answers from your files work without internet.</li>
           <li>Your own AI key and the natural voice are optional. Both use the internet when turned on.</li>
           <li>Windows may say the publisher is unknown, because this version is not signed yet.</li>
-          <li className="break-all">SHA-256: {JARVIS_RELEASE.sha256}</li>
+          <li className="break-all">SHA-256: {ARC_RELEASE.sha256}</li>
         </ul>
       </details>
     </div>

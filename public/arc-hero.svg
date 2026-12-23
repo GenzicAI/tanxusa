@@ -42,7 +42,7 @@
   <circle cx="600" cy="300" r="16" fill="#ffffff"/>
 
   <!-- brand -->
-  <text x="600" y="480" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="url(#wordmark)" letter-spacing="4">JARVIS</text>
+  <text x="600" y="480" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="url(#wordmark)" letter-spacing="10">ARC</text>
   <text x="600" y="518" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="500" fill="#7fae95" letter-spacing="2">DESKTOP AI ASSISTANT</text>
 
   <!-- badge -->

@@ -193,12 +193,12 @@ export const galleryProjects: GalleryProject[] = [
     ],
   },
   {
-    slug: 'jarvis-desktop-assistant',
-    title: 'Jarvis Desktop Assistant',
+    slug: 'arc',
+    title: 'ARC',
     category: 'AI Agents & Platforms',
     tagline: 'Agentic File-Filing Desktop App',
-    url: 'https://tanxusa.com/jarvis-demo/',
-    image: '/jarvis-hero.svg',
+    url: 'https://tanxusa.com/arc-demo/',
+    image: '/arc-hero.svg',
     noNewTab: true,
     features: [
       'Watches a folder and auto-files new documents',

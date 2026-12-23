@@ -1,6 +1,6 @@
 /**
- * Browser-only stand-in for the pywebview bridge, used to show the Jarvis
- * Desktop Assistant UI as a self-contained demo on tanxusa.com.
+ * Browser-only stand-in for the pywebview bridge, used to show the Genzic
+ * ARC UI as a self-contained demo on tanxusa.com.
  *
  * Nothing here talks to a real filesystem or a real AI. It is entirely
  * offline: fake activity/state data plus the browser's own SpeechSynthesis
@@ -9,8 +9,8 @@
  */
 (function () {
   const BRANDING = {
-    product_name: "Jarvis Desktop Assistant",
-    short_name: "Jarvis",
+    product_name: "Genzic ARC",
+    short_name: "ARC",
     subtitle: "Genzic Agentic AI Assistant — Live Demo",
     assistant_name: "Jarvis",
     accent: "#38e08a",

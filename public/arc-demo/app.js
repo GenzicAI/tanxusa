@@ -223,7 +223,7 @@
     $("brandName").textContent = b.short_name || b.product_name || "Jarvis";
     $("brandSub").textContent = b.subtitle || "";
     $("chatTitle").textContent = b.assistant_name || b.short_name || "Jarvis";
-    document.title = (b.product_name || "Jarvis") + " — " + (b.subtitle || "");
+    document.title = b.product_name || "ARC";
     if (b.accent) {
       document.documentElement.style.setProperty("--accent", b.accent);
       if (b.accent_dim) document.documentElement.style.setProperty("--accent-dim", b.accent_dim);
