@@ -140,7 +140,7 @@ function ArcDownload() {
         className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ecd49a] to-[#d6b36a] text-gray-900 text-sm font-semibold hover:brightness-95 transition-all"
       >
         <Download className="h-4 w-4" />
-        Download ARC
+        Get ARC
       </a>
       <p className="mt-2 text-xs text-gray-600 text-center">{ARC_DOWNLOAD_NOTE}</p>
       <details className="mt-3 text-xs text-gray-600">
@@ -149,7 +149,8 @@ function ArcDownload() {
           <li>
             Version {ARC_RELEASE.version}, {ARC_RELEASE.sizeMb} MB, for 64-bit Windows 10 or 11.
           </li>
-          <li>Filing, search and answers from your files work without internet.</li>
+          <li>ARC never sends Genzic your files, their names or your questions.</li>
+          <li>It checks your license online about once a day, and keeps working for 14 days without internet.</li>
           <li>Your own AI key and the natural voice are optional. Both use the internet when turned on.</li>
           <li>Windows may say the publisher is unknown, because this version is not signed yet.</li>
           <li className="break-all">SHA-256: {ARC_RELEASE.sha256}</li>
