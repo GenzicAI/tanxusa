@@ -113,7 +113,7 @@ export const galleryProjects: GalleryProject[] = [
   },
   {
     slug: 'genzic-ai-agent',
-    title: 'Genzic AI Agent',
+    title: 'Pulse',
     category: 'AI Agents & Platforms',
     tagline: 'Restaurant Intelligence Agent',
     url: 'https://genzic-ai-agent.vercel.app/',
